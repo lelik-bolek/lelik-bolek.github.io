@@ -1,0 +1,541 @@
+/* --- Variables & Theme (Modern Dark Tech) --- */
+:root {
+  --bg-main: #f0f7ff;          /* Мягкий светло-голубой/холодный фон страницы */
+  --bg-card: #ffffff;          /* Белые карточки блоков для контраста */
+  --bg-card-hover: #f8fbff;    /* Фон карточки при наведении */
+  --bg-alt: #e3effd;           /* Чуть более насыщенный голубой для чередующихся секций */
+  --text-main: #0f172a;        /* Темный контрастный текст для идеальной читаемости */
+  --text-muted: #475569;       /* Приглушенный серый текст для описаний */
+  --border: #bfdbfe;           /* Нежные голубые границы блоков */
+  --accent: #0284c7;           /* Насыщенный сине-голубой цвет акцентов и ссылок */
+  --accent-glow: rgba(2, 132, 199, 0.15); /* Мягкое свечение кнопок */
+  --accent-alt: #2563eb;       /* Синий градиент */
+  --code-bg: #dbeafe;          /* Светло-голубой фон для тегов и inline-кода */
+  --radius: 12px;
+  --transition: all 0.25s ease;
+
+/* --- Global Reset & Typography --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: #7dd3fc;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background-color: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #38bdf8;
+}
+
+/* --- Шапка сайта (светлый фон) --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* Полупрозрачный белый/светло-голубой фон с эффектом размытия */
+  background-color: rgba(240, 247, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Ссылки навигации («О себе», «Стек», «Проекты» и т.д.) */
+.nav-links a {
+  color: #475569; /* Тёмно-серый цвет для читаемости */
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent); /* Сине-голубой при наведении */
+}
+
+.btn-nav {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.btn-nav:hover {
+  border-color: var(--accent);
+  background-color: #f8fbff;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* --- Кнопка LinkedIn / Основная кнопка (.btn-primary) --- */
+.btn-primary {
+  background-color: var(--accent); /* Сине-голубой фон */
+  color: #ffffff !important;        /* Белый контрастный текст */
+  border: 1px solid var(--accent);
+}
+
+/* Белый цвет текста и иконки при наведении */
+.btn-primary:hover {
+  background-color: #0284c7;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+/* Явное наследование белого цвета иконкой SVG */
+.btn-primary svg {
+  fill: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card-hover);
+  border-color: #4b5563;
+  color: #fff;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  padding: 100px 0 80px;
+  background: radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-glow);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 20px;
+  margin-bottom: 24px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hero-title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 800px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* --- Sections Common --- */
+.section {
+  padding: 80px 0;
+}
+
+.bg-alt {
+  background-color: var(--bg-alt);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 48px;
+}
+
+/* --- Tech Stack Grid --- */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.stack-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.stack-card:hover {
+  border-color: #374151;
+  transform: translateY(-2px);
+}
+
+.stack-icon {
+  font-size: 1.75rem;
+  margin-bottom: 16px;
+}
+
+.stack-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #0f172a;
+}
+
+.stack-card ul {
+  list-style: none;
+}
+
+.stack-card li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 18px;
+}
+
+.stack-card li::before {
+  content: '•';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.stack-card li strong {
+  color: var(--text-main);
+}
+
+/* --- Projects List --- */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.project-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 36px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  border-color: #374151;
+}
+
+.project-header {
+  margin-bottom: 16px;
+}
+
+.project-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.project-title a {
+  color: #0f172a;
+}
+
+.project-title a:hover {
+  color: var(--accent);
+}
+
+.project-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.project-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #f1f5f9;
+  padding: 18px 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+
+.highlight-item {
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.highlight-item strong {
+  color: #0f172a;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-pills span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: #dbeafe; /* Нежный светло-голубой фон плашки */
+  color: #0369a1;            /* Насыщенный синий цвет текста для идеальной читаемости */
+  border: 1px solid #bfdbfe; /* Аккуратный контур */
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.project-link-btn {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Experience Timeline --- */
+.experience-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: var(--radius);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.timeline-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.timeline-company {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.timeline-role {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.timeline-content ul {
+  list-style: none;
+}
+
+.timeline-content li {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-content li::before {
+  content: '▹';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+}
+
+.timeline-content li strong {
+  color: var(--text-main);
+}
+
+/* --- Standards Grid --- */
+.standards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.standard-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: var(--radius);
+}
+
+.standard-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.standard-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.standard-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --- Contacts Section & Footer --- */
+.text-center {
+  text-align: center;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  background-color: var(--bg-alt);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    height: auto;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .section {
+    padding: 60px 0;
+  }
+  .project-card {
+    padding: 24px;
+  }
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}

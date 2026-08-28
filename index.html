@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Александр Леликов | Data Engineer / ETL & DWH</title>
+  <meta name="description" content="Портфолио и резюме инженера данных: проектирование DWH, ELT/ETL-пайплайны, Data Vault 2.0, Kimball SCD2, Airflow, dbt, RAG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <span class="logo-accent">&gt;</span> lelik.data_engineer
+      </a>
+      <nav class="nav-links">
+        <a href="#about">О себе</a>
+        <a href="#stack">Стек</a>
+        <a href="#projects">Проекты</a>
+        <a href="#experience">Опыт</a>
+        <a href="#standards">Стандарты</a>
+        <a href="#contacts" class="btn-nav">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="about" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-badge">Data Engineer / ETL &amp; Data Integration</div>
+        <h1 class="hero-title">
+          Проектирование надежных <span>DWH</span> и отказоустойчивых <span>Data Pipelines</span>
+        </h1>
+        <p class="hero-description">
+          Ведущий инженер данных с практическим опытом работы на проектах интеграции и миграции данных.
+          Спроектировал и вывел в production более 1000 интеграционных потоков, внедряю стандарты 
+          моделирования (Data Vault 2.0, Kimball SCD2), архитектуру C4 и культуру поддерживаемой документации.
+        </p>
+        <div class="hero-actions">
+			<a href="https://www.linkedin.com/in/alexander-lelikov-alexander/" target="_blank" class="btn btn-primary">
+			  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+				<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+			  </svg>
+			  LinkedIn
+			</a>
+          <a href="https://github.com/lelik-bolek" target="_blank" class="btn btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub Profile
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Grid -->
+    <section id="stack" class="section">
+      <div class="container">
+        <h2 class="section-title">Технологический стек</h2>
+        <p class="section-subtitle">Инструменты и технологии, применяемые на реальных проектах и в архитектуре хранилищ</p>
+        
+        <div class="stack-grid">
+          <div class="stack-card">
+            <div class="stack-icon">⚡</div>
+            <h3>Оркестрация &amp; ETL/ELT</h3>
+            <ul>
+			  <li><strong>Apache NiFi</strong> &amp; <strong>Arenadata Streaming</strong> (Kafka, NiFi)</li>
+              <li><strong>Apache Airflow</strong> (DAGs, Sensors, Pools, Isolation)</li>
+              <li><strong>dbt Core</strong> (Seeds, Incremental, Tests, Docs)</li>
+              <li><strong>DATAREON Platform</strong>, SAP BO Data Services</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-icon">🗄️</div>
+            <h3>СУБД &amp; Хранилища (DWH)</h3>
+            <ul>
+              <li><strong>PostgreSQL</strong> (Схемы, Оконные функции, DDL/DML, Индексы)</li>
+              <li><strong>Greenplum</strong>, <strong>Oracle SQL</strong></li>
+              <li><strong>ChromaDB</strong> (Vector Database &amp; Similarity Search)</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-icon">📐</div>
+            <h3>Моделирование данных</h3>
+            <ul>
+              <li>Реляционная нормализация (1NF – 3NF)</li>			  
+              <li><strong>Data Vault 2.0</strong> (Hubs, Links, Satellites, Audit)</li>
+              <li><strong>Kimball / Star Schema</strong> (Факты и Измерения)</li>
+              <li><strong>SCD Type 2</strong> (Версионирование сущностей, интервалы дат актуальности)</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-icon">🛠️</div>
+            <h3>Языки &amp; Инфраструктура</h3>
+            <ul>
+              <li><strong>Python</strong> (FastAPI, Pydantic, Pandas, openpyxl)</li>
+              <li><strong>SQL</strong> (Продвинутая аналитика, оптимизация планов)</li>
+              <li><strong>Bash</strong>, <strong>Linux</strong>, <strong>Docker &amp; Compose</strong>, Git</li>
+              <li><em>Базово знаком с синтаксисом Java</em></li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-icon">🤖</div>
+            <h3>AI &amp; Data Applications</h3>
+            <ul>
+              <li><strong>RAG-архитектура</strong> (Retrieval-Augmented Generation)</li>
+              <li><strong>Sentence Transformers</strong> (intfloat/multilingual-e5-base)</li>
+              <li><strong>Ollama</strong> (Qwen / Llama), Vector Ingestion Pipelines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section bg-alt">
+      <div class="container">
+        <h2 class="section-title">Ключевые проекты</h2>
+        <p class="section-subtitle">Репозитории с открытым исходным кодом, спроектированные по промышленным стандартам</p>
+
+        <div class="projects-list">
+          
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-header">
+              <span class="project-tag">ELT Pipeline / Orchestration</span>
+              <h3 class="project-title">
+                <a href="https://github.com/lelik-bolek/eltdwh-airflow-dbt" target="_blank">
+                  Automated ELT DWH Pipeline (Airflow &amp; dbt Core) ↗
+                </a>
+              </h3>
+            </div>
+            <p class="project-desc">
+              End-to-End конвейер инжестинга и обработки регулярных выгрузок заказов с изоляцией слоев, контролем идемпотентности, историзацией в Data Vault 2.0 и построением витрин Star Schema.
+            </p>
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <strong>Архитектура:</strong> 6 независимых DAG-ов в Airflow 2.9.2 с триггерами и dbt Core 1.10 для T-слоя внутри PostgreSQL.
+              </div>
+              <div class="highlight-item">
+                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code> (Hubs, Links, Sats + <code>sat_source_load</code>) → <code>marts</code> (Dimensions SCD2, Fact).
+              </div>
+              <div class="highlight-item">
+                <strong>Артефакты:</strong> Диаграммы C4 (Container &amp; Component в <code>.drawio</code>/<code>.png</code>), ADR-001 по разделению ролей и Runbook по эксплуатации.
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>Airflow</span>
+                <span>dbt Core</span>
+                <span>PostgreSQL</span>
+                <span>Data Vault 2.0</span>
+                <span>Docker</span>
+                <span>C4 Model</span>
+              </div>
+              <a href="https://github.com/lelik-bolek/eltdwh-airflow-dbt" target="_blank" class="project-link-btn">Репозиторий →</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-header">
+              <span class="project-tag">Data Modeling / DWH Architecture</span>
+              <h3 class="project-title">
+                <a href="https://github.com/lelik-bolek/DWH_Relational_Model" target="_blank">
+                  Relational Modeling &amp; Analytical DWH ↗
+                </a>
+              </h3>
+            </div>
+            <p class="project-desc">
+              Проектирование перехода от строго нормализованной реляционной схемы (3NF) к аналитическому хранилищу по методологии Кимбалла с поддержкой историчности Slowly Changing Dimensions Type 2 (SCD2).
+            </p>
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <strong>Архитектура:</strong> Изоляция схем (OLTP 3NF vs DWH Marts), генерация суррогатных ключей, расчет интервалов актуальности (<code>effective_from</code> / <code>effective_to</code>, <code>is_current</code>).
+              </div>
+              <div class="highlight-item">
+                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code> (Hubs, Links, Sats + <code>sat_source_load</code>) → <code>marts</code> (Dimensions SCD2, Fact).
+              </div>
+              <div class="highlight-item">
+                <strong>Артефакты:</strong> C4-диаграммы, ADR по переходу 3NF → Star Schema, ER-диаграммы и воспроизводимый Runbook.
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>PostgreSQL</span>
+                <span>SQL DDL/DML</span>
+                <span>3NF Normalization</span>
+                <span>Star Schema</span>
+                <span>SCD Type 2</span>
+              </div>
+              <a href="https://github.com/lelik-bolek/DWH_Relational_Model" target="_blank" class="project-link-btn">Репозиторий →</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-header">
+              <span class="project-tag">AI Data Engineering / RAG</span>
+              <h3 class="project-title">
+                <a href="https://github.com/lelik-bolek/corporateAIBot_Ollama" target="_blank">
+                  Corporate AI Bot &amp; RAG Service ↗
+                </a>
+              </h3>
+            </div>
+            <p class="project-desc">
+              Микросервисный конвейер интеграции корпоративной базы знаний с локальными большими языковыми моделями (LLM) через векторный поиск, семантический чанкинг и API.
+            </p>
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <strong>Архитектура:</strong> FastAPI-бэкенд с Pydantic-валидацией, векторная СУБД ChromaDB, эмбеддинги <code>multilingual-e5-base</code> и локальный инференс LLM (Ollama / Qwen).
+              </div>
+              <div class="highlight-item">
+                <strong>Инженерия данных:</strong> Пайплайн чанкинга, оптимизация метрик близости (cosine similarity, score threshold, top_k) и потоковый ответ контекста.
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>ChromaDB</span>
+                <span>Sentence Transformers</span>
+                <span>Ollama</span>
+                <span>RAG</span>
+              </div>
+              <a href="https://github.com/lelik-bolek/corporateAIBot_Ollama" target="_blank" class="project-link-btn">Репозиторий →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Highlights -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section-title">Опыт и достижения</h2>
+        <p class="section-subtitle">Практический бэкграунд работы на масштабных enterprise-проектах</p>
+
+        <div class="experience-timeline">
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-period">Март 2021 — настоящее время</span>
+              <span class="timeline-company">ООО «IBS»</span>
+              <span class="timeline-role">Инженер данных (Lead Data Engineer)</span>
+            </div>
+            <div class="timeline-content">
+              <ul>
+                <li><strong>Масштаб разработки:</strong> спроектировал, отладил и вывел в production более 1000 стабильных потоков интеграции и трансформации данных (Apache NiFi, Airflow, Arenadata Streaming, PostgreSQL, Greenplum, Oracle).</li>
+                <li><strong>Импортозамещение и миграции:</strong> перенос интеграционных контуров из Informatica PowerCenter в Arenadata Streaming; миграция справочников из СУБД Oracle в PostgreSQL.</li>
+                <li><strong>Управление и стандартизация:</strong> выполнение функций тимлида группы инженеров (4 чел.), разработка унифицированных шаблонов потоков (сокращение TTM разработки новых конвейеров на 40%).</li>
+                <li><strong>Наблюдаемость (Observability):</strong> спроектировал и внедрил модуль сквозного логирования и оповещения об ошибках для шины данных (сокращение времени реакции на инциденты на 30%).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Standards -->
+    <section id="standards" class="section bg-alt">
+      <div class="container">
+        <h2 class="section-title">Инженерные стандарты портфолио</h2>
+        <p class="section-subtitle">Культура разработки и документирования, подтвержденная кодом в репозиториях</p>
+
+        <div class="standards-grid">
+          <div class="standard-card">
+            <div class="standard-num">01</div>
+            <h3>C4 Model Architecture</h3>
+            <p>Визуализация на уровнях Container и Component с хранением редактируемых исходников (<code>.drawio</code>) и готовых схем (<code>.png</code>).</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">02</div>
+            <h3>ADR (Architecture Decision Records)</h3>
+            <p>Фиксация обоснований технологического выбора, зон ответственности компонентов, компромиссов и известного техдолга.</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">03</div>
+            <h3>Operational Runbooks</h3>
+            <p>Пошаговые руководства по локальному развертыванию, отладке, проверке тестов, макросам очистки и алгоритмам устранения сбоев.</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">04</div>
+            <h3>Идемпотентность и Data Quality</h3>
+            <p>Контроль уникальности и истории загрузок (<code>sat_source_load</code>), проверки целостности и безопасность повторных перезапусков.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts / CTA -->
+	<section id="contacts" class="section">
+	  <div class="container text-center">
+		<h2 class="section-title">Контакты для связи</h2>
+		<p class="section-subtitle">Открыт к предложениям на позицию Senior / Lead Data Engineer</p>
+
+		<div class="contact-buttons">
+		  <a href="https://www.linkedin.com/in/alexander-lelikov-alexander/" target="_blank" class="btn btn-primary">
+			LinkedIn Profile
+		  </a>
+		  <a href="mailto:lelikov2@yandex.ru" class="btn btn-secondary">
+			lelikov2@yandex.ru
+		  </a>
+		  <a href="https://github.com/lelik-bolek" target="_blank" class="btn btn-secondary">
+			GitHub: lelik-bolek
+		  </a>
+		</div>
+	  </div>
+	</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 Александр Леликов. Data Engineer Portfolio.</p>
+      <p class="footer-note">Развернуто на GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
