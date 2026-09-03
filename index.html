@@ -142,13 +142,13 @@
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
-                <strong>Архитектура:</strong> 6 независимых DAG-ов в Airflow 2.9.2 с триггерами и dbt Core 1.10 для T-слоя внутри PostgreSQL.
+                <strong>Архитектура:</strong> 6 независимых DAG-ов Airflow 2.9.2, последовательно управляющих доставкой и обработкой данных; dbt Core отвечает за SQL-трансформации внутри PostgreSQL.
               </div>
               <div class="highlight-item">
-                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code> (Hubs, Links, Sats + <code>sat_source_load</code>) → <code>marts</code> (Dimensions SCD2, Fact).
+                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code> (Data Vault 2.0: Hubs, Links, Sats + <code>sat_source_load</code>) → <code>marts</code> (Kimball Star Schema, Dimensions SCD2, Fact).
               </div>
               <div class="highlight-item">
-                <strong>Артефакты:</strong> Диаграммы C4 (Container &amp; Component в <code>.drawio</code>/<code>.png</code>), ADR-001 по разделению ролей и Runbook по эксплуатации.
+                <strong>Артефакты:</strong> Диаграммы C4 (Container &amp; Component в <code>.drawio</code>/<code>.png</code>), ADR по разделению ролей и Runbook по эксплуатации.
               </div>
             </div>
             <div class="project-footer">
@@ -179,13 +179,13 @@
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
-                <strong>Архитектура:</strong> Изоляция схем (OLTP 3NF vs DWH Marts), генерация суррогатных ключей, расчет интервалов актуальности (<code>effective_from</code> / <code>effective_to</code>, <code>is_current</code>).
+                <strong>Архитектура:</strong> Преобразование исходной неструктурированной модели через 0NF → 1NF → 2NF → 3NF с последующей историзацией SCD Type 2, расчет интервалов актуальности (<code>effective_from</code> / <code>effective_to</code>, <code>is_current</code>) и формированием аналитического факта.
               </div>
               <div class="highlight-item">
-                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code> (Hubs, Links, Sats + <code>sat_source_load</code>) → <code>marts</code> (Dimensions SCD2, Fact).
+                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code>; отдельная учебная ветка Data Vault 2.0 с Hubs, Links, Satellites + <code>sat_source_load</code> → <code>marts</code> (Dimensions SCD2, Fact).
               </div>
               <div class="highlight-item">
-                <strong>Артефакты:</strong> C4-диаграммы, ADR по переходу 3NF → Star Schema, ER-диаграммы и воспроизводимый Runbook.
+                <strong>Артефакты:</strong> ER-диаграмма, диаграмма потока моделирования (Mermaid), ADR по выбору SCD2 и суррогатных ключей, воспроизводимый Runbook.
               </div>
             </div>
             <div class="project-footer">
@@ -215,11 +215,20 @@
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
-                <strong>Архитектура:</strong> FastAPI-бэкенд с Pydantic-валидацией, векторная СУБД ChromaDB, эмбеддинги <code>multilingual-e5-base</code> и локальный инференс LLM (Ollama / Qwen).
+                <strong>Архитектура:</strong> Сквозной RAG-конвейер на <code>FastAPI</code>, <code>ChromaDB</code>, эмбеддинги <code>multilingual-e5-base</code> и локальной LLM через Ollama с разделением компонентов поиска, генерации, безопасности и телеметрии.
               </div>
-              <div class="highlight-item">
+			  <div class="highlight-item">
                 <strong>Инженерия данных:</strong> Пайплайн чанкинга, оптимизация метрик близости (cosine similarity, score threshold, top_k) и потоковый ответ контекста.
               </div>
+			  <div class="highlight-item">
+                <strong>Безопасность:</strong> Трёхуровневые барьеры безопасности (фильтрация входа, очистка контекста, проверка ответа) со специализированными тестами на устойчивость к инъекциям промптов и галлюцинациям.
+              </div>
+			  <div class="highlight-item">
+                <strong>Наблюдаемость:</strong> Двойной контур логирования: системный аудит и продуктовая телеметрия качества RAG с измерением задержки на этапах поиска <code>retrieval</code>, инференса модели <code>LLM</code> и общего времени ответа<code>total latency</code>.
+              </div>
+			  <div class="highlight-item">
+                <strong>Артефакты:</strong> C4 Container, C4 Component, Dynamic Sequence, Dual Logging Flow, Code Filters и Code Pipeline; ADR по Security & Observability и эксплуатационный Runbook.
+              </div>	
             </div>
             <div class="project-footer">
               <div class="tech-pills">
