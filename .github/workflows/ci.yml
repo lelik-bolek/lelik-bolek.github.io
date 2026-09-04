@@ -20,7 +20,7 @@ jobs:
 
       - name: Validate HTML syntax
         run: |
-          npx --yes html-validator-cli --file=index.html
+          npx --yes html-validate index.html
 
       - name: Check Broken Links
         uses: lycheeverse/lychee-action@v2
