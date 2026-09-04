@@ -1,0 +1,101 @@
+# Файлы операционных систем
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.tmp
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Редакторы кода и IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.iml
+.project
+.classpath
+.settings/
+
+# Временные файлы
+*.tmp
+*.temp
+*.cache
+*.bak
+*.backup
+
+# Файлы сборки и зависимости
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Логи
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# Системные файлы
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Файлы проекта
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+
+# пользовательские файлы
+планРабот.md
+backup/
+
+# Пользовательские настройки
+*.user
+*.userprefs
+
+# Служебные файлы Git
+*.orig
+*.rej
+
+# Сжатые файлы
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Другие временные файлы
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# Специфичные для веб-проекта
+dist/
+build/
+*.min.js
+*.min.css
+*.map
