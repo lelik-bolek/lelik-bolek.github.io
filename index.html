@@ -795,7 +795,7 @@ a:focus-visible {
               </h3>
             </div>
             <p class="project-desc">
-              End-to-End конвейер инжестинга и обработки регулярных выгрузок заказов с изоляцией слоев, контролем идемпотентности, историзацией в Data Vault 2.0 и построением витрин Star Schema.
+              Загружает выгрузки заказов из Excel в хранилище на PostgreSQL: проверяет файлы, не допускает повторной загрузки, хранит историю в Data Vault 2.0 и строит витрины по схеме «звезда».
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
@@ -832,26 +832,27 @@ a:focus-visible {
               </h3>
             </div>
             <p class="project-desc">
-              Проектирование перехода от строго нормализованной реляционной схемы (3NF) к аналитическому хранилищу по методологии Кимбалла с поддержкой историчности Slowly Changing Dimensions Type 2 (SCD2).
+              Учебный проект на PostgreSQL: путь от сырых данных к аналитической модели двумя способами. Основная ветка ведёт от 0NF к 3NF, SCD2 и таблице фактов, отдельная ветка реализует Data Vault 2.0.
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
-                <strong>Архитектура:</strong> Преобразование исходной неструктурированной модели через 0NF → 1NF → 2NF → 3NF с последующей историзацией SCD Type 2, расчет интервалов актуальности (<code>effective_from</code> / <code>effective_to</code>, <code>is_current</code>) и формированием аналитического факта.
+                <strong>Нормализация и история:</strong> 0NF → 1NF → 2NF → 3NF, затем SCD Type 2 с суррогатными ключами и полями <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code>. Факт <code>orders_3nf_fact</code> ссылается на версию студента и курса на момент заказа.
               </div>
               <div class="highlight-item">
-                <strong>Моделирование:</strong> <code>staging</code> → <code>core</code>; отдельная учебная ветка Data Vault 2.0 с Hubs, Links, Satellites + <code>sat_source_load</code> → <code>marts</code> (Dimensions SCD2, Fact).
+                <strong>Data Vault 2.0:</strong> <code>stg_orders</code> → Hubs, Links, Satellites. Загрузка только вставкой (Insert-Only), изменения отслеживаются через <code>hash_diff</code>.
               </div>
               <div class="highlight-item">
-                <strong>Артефакты:</strong> ER-диаграмма, диаграмма потока моделирования (Mermaid), ADR по выбору SCD2 и суррогатных ключей, воспроизводимый Runbook.
+                <strong>Артефакты:</strong> ER-диаграмма и схема потока моделирования (Mermaid), ADR по выбору SCD2 и суррогатных ключей, Runbook.
               </div>
             </div>
             <div class="project-footer">
               <div class="tech-pills">
                 <span>PostgreSQL</span>
                 <span>SQL DDL/DML</span>
-                <span>3NF Normalization</span>
-                <span>Star Schema</span>
+                <span>3NF</span>
                 <span>SCD Type 2</span>
+                <span>Data Vault 2.0</span>
+                <span>Star Schema</span>
               </div>
               <a href="https://github.com/lelik-bolek/DWH_Relational_Model" target="_blank" rel="noopener noreferrer" class="project-link-btn">Репозиторий →</a>
             </div>
@@ -868,14 +869,14 @@ a:focus-visible {
               </h3>
             </div>
             <p class="project-desc">
-              Микросервисный конвейер интеграции корпоративной базы знаний с локальными большими языковыми моделями (LLM) через векторный поиск, семантический чанкинг и API.
+              Микросервисный конвейер интеграции корпоративной базы знаний с локальными языковыми моделями (LLM) через векторный поиск, семантический чанкинг и API.
             </p>
             <div class="project-highlights">
               <div class="highlight-item">
                 <strong>Архитектура:</strong> Сквозной RAG-конвейер на <code>FastAPI</code>, <code>ChromaDB</code>, эмбеддинги <code>multilingual-e5-base</code> и локальной LLM через Ollama с разделением компонентов поиска, генерации, безопасности и телеметрии.
               </div>
               <div class="highlight-item">
-                <strong>Инженерия данных:</strong> Пайплайн чанкинга, оптимизация метрик близости (cosine similarity, score threshold, top_k) и потоковый ответ контекста.
+                <strong>Индексация и поиск:</strong> Документы делятся на фрагменты по 800 символов с перекрытием 150, поиск отбирает 4 ближайших по косинусной близости. Если сходство ниже 0,80, бот отказывается отвечать.
               </div>
               <div class="highlight-item">
                 <strong>Безопасность:</strong> Трёхуровневые барьеры безопасности (фильтрация входа, очистка контекста, проверка ответа) со специализированными тестами на устойчивость к инъекциям промптов и галлюцинациям.
@@ -947,7 +948,7 @@ a:focus-visible {
             </div>
             <div class="timeline-content">
               <ul>
-                <li><strong>Масштаб разработки:</strong> спроектировал, отладил и вывел в production более 1000 стабильных потоков интеграции и трансформации данных (Apache NiFi, Airflow, Arenadata Streaming, PostgreSQL, Greenplum, Oracle).</li>
+                <li><strong>Масштаб разработки:</strong> спроектировал, отладил и вывел в production более 1000 потоков интеграции (Apache NiFi, Airflow, Arenadata Streaming, PostgreSQL, Greenplum, Oracle).</li>
                 <li><strong>Импортозамещение и миграции:</strong> перенос интеграционных контуров из Informatica PowerCenter в Arenadata Streaming; миграция справочников из СУБД Oracle в PostgreSQL.</li>
                 <li><strong>Управление и стандартизация:</strong> выполнение функций тимлида группы инженеров (4 чел.), разработка унифицированных шаблонов потоков (сокращение TTM разработки новых конвейеров на 40%).</li>
                 <li><strong>Наблюдаемость (Observability):</strong> спроектировал и внедрил модуль сквозного логирования и оповещения об ошибках для шины данных (сокращение времени реакции на инциденты на 30%).</li>
